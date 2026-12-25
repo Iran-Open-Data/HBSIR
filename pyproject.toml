@@ -1,6 +1,6 @@
 [project]
 name = "hbsir"
-version = "0.6.6"
+version = "0.6.7"
 description = "An intuitive platform designed to simplify the analysis of Iran household budget survey data."
 readme = "README.md"
 authors = [
@@ -9,7 +9,7 @@ authors = [
 keywords = ["iran", "survey", "data", "socioeconomic"]
 requires-python = ">=3.10"
 dependencies = [
-  "bssir>=0.6.7",
+  "bssir>=0.6.9,<0.7",
 ]
 
 [project.optional-dependencies]
@@ -21,6 +21,7 @@ dev = [
 ]
 maintain = [
   "bssir[maintain]",
+  "jinja2",  # styled Excel output of the minute summary
 ]
 notebook = [
   "bssir[notebook]",

@@ -23,7 +23,7 @@ from .api import (
 from . import calculate
 
 
-__version__ = "0.6.6"
+__version__ = "0.6.7"
 
 __all__ = [
     "load_table",
