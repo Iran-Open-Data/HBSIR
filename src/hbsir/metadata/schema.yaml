@@ -61,6 +61,10 @@ household_information:
         1387: hbsir.api.add_weight
         1396: null
 
+    # In some years (1387-1395 and 1404) the raw file also lists households
+    # that were not interviewed. They have no weight and no member records.
+    - dropna: Weight
+
     - apply_order:
         1387:
           - Year
@@ -268,7 +272,13 @@ house_specifications:
 
     - add_year
 
-    - dropna: ID
+    # In some years between 1388 and 1400 the raw file also has blank rows for
+    # households that were not interviewed. Tenure is always recorded for real
+    # households in these years, but not from 1401 onward.
+    - dropna:
+        1369: ID
+        1388: [ID, Tenure]
+        1401: ID
 
 
 old_rural_house_specifications:
